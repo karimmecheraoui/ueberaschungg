@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Überraschung für dich</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .center-wrapper {
+            text-align: center;
+            padding: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            background: #ffffff;
+            color: #e91e63;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+        }
+
+        /* Slideshow */
+        .slideshow-container {
+            display: none;
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.5);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+
+        .dots {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background-color: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .active-dot {
+            background-color: #ffffff;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: 500;
+            text-shadow: 0 0 8px rgba(0,0,0,0.4);
+        }
+
+        /* Seite 3 */
+        #love-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .love-line {
+            opacity: 0;
+            font-size: 1.4rem;
+            margin: 12px 0;
+            max-width: 800px;
+            line-height: 1.5;
+            text-shadow: 0 0 10px rgba(0,0,0,0.4);
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Blatt-Button */
+        #love-btn {
+            margin-top: 25px;
+            padding: 20px 40px;
+            background: #fffaf0;
+            color: #d46a6a;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: 2px solid #f3d6c6;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #love-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Startseite -->
+<div class="center-wrapper" id="start-screen">
+    <h1>Willst du eine Überraschung sehen Habibti?</h1>
+    <p>Drück auf den Knopf und warte einen Moment 💕</p>
+    <button id="start-btn">Überraschung anzeigen</button>
+</div>
+
+<!-- Slideshow -->
+<div class="center-wrapper slideshow-container" id="slideshow-screen">
+    <div class="slide">
+        <img src="NicoleFotoBooth.jpeg" alt="Bild 1">
+        <div class="caption">Du machst mein Leben schöner.</div>
+    </div>
+    <div class="slide">
+        <img src="NicolePolaroid.jpeg" alt="Bild 2">
+        <div class="caption">Mit dir ist jeder Moment besonders.</div>
+    </div>
+    <div class="slide">
+        <img src="NicoleStrand.jpeg" alt="Bild 3">
+        <div class="caption">Danke, dass es dich gibt. ❤️</div>
+    </div>
+
+    <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <div class="message">Ich liebe dich. 💖</div>
+
+    <button id="love-btn">Für dich, mein Herz 💌</button>
+</div>
+
+<!-- Seite 3 -->
+<div class="center-wrapper" id="love-screen"></div>
+
+<!-- Musik -->
+<audio id="bg-music" src="Dave, Tems - Raindance (Lyrics).mp3"></audio>
+
+<script>
+    const startBtn = document.getElementById('start-btn');
+    const startScreen = document.getElementById('start-screen');
+    const slideshowScreen = document.getElementById('slideshow-screen');
+    const loveBtn = document.getElementById('love-btn');
+    const loveScreen = document.getElementById('love-screen');
+    const music = document.getElementById('bg-music');
+
+    let slideIndex = 0;
+    let slides, dots;
+
+    const loveText = [
+        "Meine liebe Nicole, ich wollte dir einfach sagen, wie unendlich viel du mir bedeutest.",
+        "Ich weiß, dass du gerade durch eine schwere Zeit gehst, und es tut mir weh, dich so kämpfen zu sehen.",
+        "Aber ich bewundere deine Stärke jeden einzelnen Tag.",
+        "Du bist so viel stärker, als du manchmal selbst glaubst.",
+        "Ich bin immer an deiner Seite, egal was kommt.",
+        "Du musst da nicht alleine durch, ich gehe jeden Schritt mit dir.",
+        "Ich liebe dich nicht nur wegen deiner schönen Seiten, sondern auch für alles, was dich ausmacht.",
+        "Gerade jetzt liebe ich dich vielleicht sogar noch mehr, weil ich sehe, wie besonders du bist.",
+        "Du bist mein Zuhause, mein Ruheort und mein größtes Glück.",
+        "Wenn du fällst, fange ich dich auf.",
+        "Wenn du zweifelst, erinnere ich dich daran, wie wundervoll du bist.",
+        "Ich werde nicht weggehen, egal wie schwer es wird.",
+        "Du bist der wichtigste Mensch in meinem Leben.",
+        "Dein Lächeln ist das Schönste, was ich kenne, und ich will es wieder öfter sehen.",
+        "Ich glaube an dich, auch wenn du es gerade vielleicht nicht kannst.",
+        "Gemeinsam schaffen wir alles, wirklich alles.",
+        "Ich liebe dich mehr, als Worte es je beschreiben könnten.",
+        "Und ich werde jeden Tag dafür kämpfen, dir zu zeigen, wie viel du mir bedeutest."
+    ];
+
+    startBtn.addEventListener('click', () => {
+        startScreen.style.display = 'none';
+        slideshowScreen.style.display = 'block';
+
+        music.volume = 0.6;
+        music.play().catch(() => {});
+        
+        slides = document.getElementsByClassName('slide');
+        dots = document.getElementsByClassName('dot');
+        showSlides();
+    });
+
+    function showSlides() {
+        if (!slides || slides.length === 0) return;
+
+        for (let i = 0; i < slides.length; i++) slides[i].style.display = 'none';
+        for (let i = 0; i < dots.length; i++) dots[i].classList.remove('active-dot');
+
+        slideIndex++;
+        if (slideIndex > slides.length) slideIndex = 1;
+
+        slides[slideIndex - 1].style.display = 'block';
+        dots[slideIndex - 1].classList.add('active-dot');
+
+        setTimeout(showSlides, 3000);
+    }
+
+    loveBtn.addEventListener('click', () => {
+        slideshowScreen.style.display = 'none';
+        loveScreen.style.display = 'flex';
+
+        let delay = 0;
+
+        loveText.forEach(line => {
+            const p = document.createElement("p");
+            p.className = "love-line";
+            p.textContent = line;
+            p.style.animationDelay = `${delay}s`;
+            delay += 1.5;
+            loveScreen.appendChild(p);
+        });
+    });
+</script>
+
+</body>
+</html>
